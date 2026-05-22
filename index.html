@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elden Media | TikTok Creative Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['Poppins', 'sans-serif'],
+              body: ['Inter', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        --c-bg: #04050f;
+        --c-surface: rgba(10, 12, 28, 0.7);
+        --c-border: rgba(255,255,255,0.08);
+        --c-border-hover: rgba(99,210,255,0.3);
+        --c-cyan: #5ee7ff;
+        --c-violet: #a78bfa;
+        --c-fuchsia: #e879f9;
+        --c-text: #e8eaf6;
+        --c-muted: #7b8299;
+        color-scheme: dark;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background: var(--c-bg);
+        color: var(--c-text);
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+
+      /* --- BACKGROUND --- */
+      .bg-canvas {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .bg-canvas video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.18;
+      }
+
+      .bg-gradient {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 80% 60% at 10% 0%, rgba(94,231,255,0.07) 0%, transparent 60%),
+          radial-gradient(ellipse 60% 50% at 90% 20%, rgba(167,139,250,0.07) 0%, transparent 55%),
+          radial-gradient(ellipse 50% 40% at 50% 100%, rgba(232,121,249,0.05) 0%, transparent 50%),
+          linear-gradient(180deg, rgba(4,5,15,0) 0%, rgba(4,5,15,0.6) 60%, var(--c-bg) 100%);
+      }
+
+      /* Animated aurora orbs */
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+        will-change: transform;
+      }
+
+      .orb-1 {
+        width: 600px; height: 500px;
+        top: -200px; left: -150px;
+        background: radial-gradient(circle, rgba(94,231,255,0.12), transparent 65%);
+        animation: drift1 22s ease-in-out infinite;
+      }
+
+      .orb-2 {
+        width: 500px; height: 450px;
+        top: 10%; right: -100px;
+        background: radial-gradient(circle, rgba(167,139,250,0.11), transparent 65%);
+        animation: drift2 28s ease-in-out infinite;
+      }
+
+      .orb-3 {
+        width: 400px; height: 380px;
+        bottom: 5%; left: 30%;
+        background: radial-gradient(circle, rgba(232,121,249,0.09), transparent 65%);
+        animation: drift3 20s ease-in-out infinite;
+      }
+
+      @keyframes drift1 { 0%,100% { transform: translate(0,0) } 50% { transform: translate(60px,40px) } }
+      @keyframes drift2 { 0%,100% { transform: translate(0,0) } 50% { transform: translate(-40px,30px) } }
+      @keyframes drift3 { 0%,100% { transform: translate(0,0) } 50% { transform: translate(30px,-35px) } }
+
+      /* grid dot pattern */
+      .dot-grid {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+        background-size: 36px 36px;
+        mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 80%);
+      }
+
+      /* --- HEADER --- */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        transition: background 0.4s ease, box-shadow 0.4s ease;
+      }
+
+      header.scrolled {
+        background: rgba(4,5,15,0.88);
+        backdrop-filter: blur(24px);
+        box-shadow: 0 1px 0 rgba(255,255,255,0.06), 0 20px 60px rgba(0,0,0,0.5);
+      }
+
+      .nav-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+
+      .logo-wrap img {
+        height: 52px;
+        width: auto;
+        border-radius: 50%;
+        display: block;
+      }
+
+      nav a {
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--c-muted);
+        text-decoration: none;
+        letter-spacing: 0.04em;
+        transition: color 0.2s;
+        position: relative;
+      }
+
+      nav a::after {
+        content: '';
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        right: 0;
+        height: 1.5px;
+        background: var(--c-cyan);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+      }
+
+      nav a:hover { color: #fff; }
+      nav a:hover::after { transform: scaleX(1); }
+
+      .btn-primary {
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.875rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        padding: 0.65rem 1.5rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #5ee7ff 0%, #b57bff 50%, #f878f8 100%);
+        color: #04050f;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        white-space: nowrap;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 48px rgba(94,231,255,0.3);
+        opacity: 0.92;
+      }
+
+      .btn-outline {
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        padding: 0.65rem 1.5rem;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--c-text);
+        text-decoration: none;
+        border: 1px solid var(--c-border);
+        transition: border-color 0.2s, background 0.2s, transform 0.2s;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .btn-outline:hover {
+        border-color: var(--c-cyan);
+        background: rgba(94,231,255,0.06);
+        transform: translateY(-1px);
+      }
+
+      /* --- GLASS PANEL --- */
+      .glass {
+        background: var(--c-surface);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid var(--c-border);
+        border-radius: 1.5rem;
+      }
+
+      /* --- SECTION LABEL --- */
+      .label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--c-cyan);
+        opacity: 0.75;
+      }
+
+      .label::before {
+        content: '';
+        display: inline-block;
+        width: 18px;
+        height: 1.5px;
+        background: var(--c-cyan);
+        border-radius: 999px;
+      }
+
+      /* --- SECTION TITLE --- */
+      .section-h {
+        font-family: 'Poppins', sans-serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        color: #fff;
+        margin-top: 0.75rem;
+      }
+
+      .grad-text {
+        background: linear-gradient(135deg, var(--c-cyan), var(--c-violet), var(--c-fuchsia));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* --- HERO --- */
+      .hero-section {
+        position: relative;
+        z-index: 1;
+        min-height: calc(100vh - 76px);
+        display: flex;
+        align-items: center;
+        padding: 3rem 2rem;
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 2rem;
+        width: 100%;
+        /* KEY FIX: remove align-items:stretch from grid, let columns size naturally */
+      }
+
+      @media (max-width: 1024px) {
+        .hero-grid { grid-template-columns: 1fr; }
+        .hero-right { min-height: 420px; }
+      }
+
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 2.5rem;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.4rem 1rem;
+        border-radius: 999px;
+        border: 1px solid rgba(94,231,255,0.25);
+        background: rgba(94,231,255,0.07);
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--c-cyan);
+        margin-bottom: 1.75rem;
+        width: fit-content;
+      }
+
+      .hero-badge .dot {
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: var(--c-cyan);
+        animation: pulse-dot 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse-dot {
+        0%,100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.4; transform: scale(0.7); }
+      }
+
+      .hero-h1 {
+        font-family: 'Poppins', sans-serif;
+        font-size: clamp(2.4rem, 5vw, 4rem);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        color: #fff;
+        margin-bottom: 1.5rem;
+      }
+
+      .hero-p {
+        font-size: 1.05rem;
+        line-height: 1.75;
+        color: var(--c-muted);
+        max-width: 520px;
+        margin-bottom: 2rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-bottom: 2.5rem;
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+        border-top: 1px solid var(--c-border);
+        padding-top: 1.75rem;
+      }
+
+      .stat-item {
+        padding-right: 1.5rem;
+        border-right: 1px solid var(--c-border);
+      }
+
+      .stat-item:last-child {
+        border-right: none;
+        padding-right: 0;
+        padding-left: 1.5rem;
+      }
+
+      .stat-item:nth-child(2) {
+        padding-left: 1.5rem;
+      }
+
+      .stat-num {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: #fff;
+        line-height: 1;
+        margin-bottom: 0.4rem;
+      }
+
+      .stat-label {
+        font-size: 0.8rem;
+        color: var(--c-muted);
+        line-height: 1.4;
+      }
+
+      /* --- HERO RIGHT SLIDER --- */
+      .hero-right {
+        position: relative;
+        border-radius: 1.5rem;
+        overflow: hidden;
+        border: 1px solid var(--c-border);
+        background: rgba(10,12,28,0.6);
+        min-height: 520px;
+        /* FIX: don't use height:100%, let grid natural sizing work */
+      }
+
+      .slider-wrap {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 520px;
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0.7s ease, transform 0.7s ease;
+        transform: scale(1.03);
+        pointer-events: none;
+      }
+
+      .slide.active {
+        opacity: 1;
+        transform: scale(1);
+        pointer-events: auto;
+      }
+
+      .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .slide-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 40%, rgba(4,5,15,0.9) 100%);
+      }
+
+      .slide-copy {
+        position: absolute;
+        bottom: 1.5rem;
+        left: 1.5rem;
+        right: 1.5rem;
+      }
+
+      .slide-tag {
+        display: inline-flex;
+        padding: 0.3rem 0.85rem;
+        border-radius: 999px;
+        background: rgba(94,231,255,0.15);
+        color: var(--c-cyan);
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        margin-bottom: 0.6rem;
+      }
+
+      .slide-title {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.3;
+      }
+
+      .slider-dots {
+        position: absolute;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .slider-dot {
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.3);
+        border: none;
+        cursor: pointer;
+        transition: background 0.3s, transform 0.25s, width 0.3s;
+        padding: 0;
+      }
+
+      .slider-dot.active {
+        background: var(--c-cyan);
+        width: 22px;
+        border-radius: 999px;
+      }
+
+      /* --- SECTIONS COMMON --- */
+      .section-wrapper {
+        position: relative;
+        z-index: 1;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 6rem 2rem;
+      }
+
+      /* --- SERVICES --- */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+        margin-top: 3rem;
+      }
+
+      @media (max-width: 900px) {
+        .services-grid { grid-template-columns: 1fr; }
+      }
+
+      .service-card {
+        border-radius: 1.5rem;
+        padding: 2rem;
+        border: 1px solid var(--c-border);
+        background: rgba(10,12,28,0.55);
+        backdrop-filter: blur(20px);
+        transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .service-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(94,231,255,0.06), transparent 70%);
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .service-card:hover { border-color: var(--c-border-hover); transform: translateY(-4px); box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
+      .service-card:hover::before { opacity: 1; }
+
+      .service-icon {
+        width: 44px; height: 44px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.25rem;
+        font-size: 1.4rem;
+      }
+
+      .service-tag {
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        margin-bottom: 0.75rem;
+        display: block;
+      }
+
+      .service-h {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 0.75rem;
+      }
+
+      .service-p {
+        font-size: 0.9rem;
+        line-height: 1.7;
+        color: var(--c-muted);
+      }
+
+      /* --- PORTFOLIO --- */
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+        margin-top: 3rem;
+      }
+
+      @media (max-width: 900px) {
+        .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      }
+
+      @media (max-width: 600px) {
+        .portfolio-grid { grid-template-columns: 1fr; }
+      }
+
+      .portfolio-card {
+        border-radius: 1.5rem;
+        overflow: hidden;
+        border: 1px solid var(--c-border);
+        background: rgba(10,12,28,0.55);
+        transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+        position: relative;
+      }
+
+      .portfolio-card:hover { border-color: var(--c-border-hover); transform: translateY(-5px); box-shadow: 0 30px 80px rgba(0,0,0,0.45); }
+
+      .port-thumb {
+        aspect-ratio: 4/3;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .port-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .portfolio-card:hover .port-thumb img { transform: scale(1.07); }
+
+      .port-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 30%, rgba(4,5,15,0.88) 100%);
+      }
+
+      .port-tag {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--c-cyan);
+        background: rgba(94,231,255,0.12);
+        padding: 0.3rem 0.8rem;
+        border-radius: 999px;
+      }
+
+      .port-body {
+        padding: 1.25rem 1.5rem 1.5rem;
+      }
+
+      .port-h {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 0.5rem;
+        line-height: 1.3;
+      }
+
+      .port-p {
+        font-size: 0.85rem;
+        color: var(--c-muted);
+        line-height: 1.65;
+      }
+
+      /* --- ABOUT --- */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
+
+      .about-stats-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .about-stat {
+        border-radius: 1.25rem;
+        padding: 1.5rem;
+        border: 1px solid var(--c-border);
+        background: rgba(10,12,28,0.6);
+        backdrop-filter: blur(16px);
+      }
+
+      .about-num {
+        font-family: 'Poppins', sans-serif;
+        font-size: 2.25rem;
+        font-weight: 800;
+        color: #fff;
+        line-height: 1;
+        margin-bottom: 0.4rem;
+      }
+
+      .about-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .about-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        font-size: 0.95rem;
+        color: #c8cde8;
+        line-height: 1.5;
+      }
+
+      .list-dot {
+        margin-top: 0.35rem;
+        width: 8px; height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      /* --- CONTACT --- */
+      .contact-box {
+        border-radius: 2rem;
+        border: 1px solid var(--c-border);
+        background: rgba(10,12,28,0.65);
+        backdrop-filter: blur(24px);
+        padding: 3rem;
+        display: grid;
+        grid-template-columns: 1.4fr 0.6fr;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      @media (max-width: 900px) {
+        .contact-box { grid-template-columns: 1fr; padding: 2rem; }
+      }
+
+      .contact-info-box {
+        border-radius: 1.5rem;
+        border: 1px solid var(--c-border);
+        background: rgba(4,5,15,0.6);
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .contact-label {
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--c-muted);
+        margin-bottom: 0.3rem;
+      }
+
+      .contact-val {
+        font-size: 1rem;
+        font-weight: 500;
+        color: #fff;
+      }
+
+      /* --- FOOTER --- */
+      footer {
+        position: relative;
+        z-index: 1;
+        border-top: 1px solid var(--c-border);
+        background: rgba(4,5,15,0.8);
+        backdrop-filter: blur(24px);
+      }
+
+      .footer-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 4rem 2rem;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.4fr;
+        gap: 3rem;
+        margin-bottom: 3rem;
+      }
+
+      @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr; } }
+
+      .footer-brand-name {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .footer-link {
+        display: block;
+        font-size: 0.9rem;
+        color: var(--c-muted);
+        text-decoration: none;
+        transition: color 0.2s;
+        padding: 0.25rem 0;
+      }
+
+      .footer-link:hover { color: var(--c-cyan); }
+
+      .footer-nav-title {
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 1rem;
+        letter-spacing: 0.04em;
+      }
+
+      .map-embed {
+        border-radius: 1rem;
+        overflow: hidden;
+        border: 1px solid var(--c-border);
+        margin-bottom: 0.6rem;
+      }
+
+      .map-embed iframe {
+        display: block;
+        width: 100%;
+        height: 160px;
+        border: none;
+      }
+
+      .map-addr {
+        font-size: 0.82rem;
+        color: var(--c-muted);
+        margin-bottom: 1rem;
+      }
+
+      .footer-copy {
+        border-top: 1px solid var(--c-border);
+        padding-top: 2rem;
+        text-align: center;
+        font-size: 0.82rem;
+        color: var(--c-muted);
+      }
+
+      /* --- SCROLL ANIMATIONS --- */
+      /* FIX: sections start visible by default, JS enhances only */
+      .reveal.will-animate {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.65s ease, transform 0.65s ease;
+      }
+
+      .reveal.will-animate.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* stagger children */
+      .reveal-stagger.will-animate > * {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.55s ease, transform 0.55s ease;
+      }
+
+      .reveal-stagger.will-animate.in-view > *:nth-child(1) { opacity:1; transform:none; transition-delay:0s; }
+      .reveal-stagger.will-animate.in-view > *:nth-child(2) { opacity:1; transform:none; transition-delay:0.1s; }
+      .reveal-stagger.will-animate.in-view > *:nth-child(3) { opacity:1; transform:none; transition-delay:0.2s; }
+      .reveal-stagger.will-animate.in-view > *:nth-child(4) { opacity:1; transform:none; transition-delay:0.3s; }
+
+      /* mobile nav */
+      @media (max-width: 768px) {
+        .nav-desktop { display: none !important; }
+        .hero-section { padding: 2rem 1.25rem; min-height: calc(100vh - 76px); }
+        .hero-left { padding: 1.75rem; }
+        .hero-h1 { font-size: 2.2rem; }
+        .hero-stats { grid-template-columns: 1fr 1fr 1fr; }
+        .stat-item { padding: 0 0.75rem; }
+        .section-wrapper { padding: 4rem 1.25rem; }
+        .contact-box { padding: 1.75rem; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Background canvas -->
+    <div class="bg-canvas">
+      <video autoplay muted loop playsinline>
+        <source src="background.mp4" type="video/mp4" />
+      </video>
+      <div class="dot-grid"></div>
+      <div class="bg-gradient"></div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="site-header">
+      <div class="nav-inner">
+        <a href="#" class="logo-wrap">
+          <img src="logo.png" alt="Elden Media" />
+        </a>
+        <nav class="nav-desktop" style="display:flex;gap:2.5rem;">
+          <a href="#services">Thông tin</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#about">Về chúng tôi</a>
+          <a href="#contact">Liên hệ</a>
+        </nav>
+        <a href="https://forms.gle/Y1NM17ZQ3K7KfNLXA" target="_blank" rel="noopener" class="btn-primary">
+          Đăng ký ngay
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="hero-grid" style="position:relative;z-index:1;">
+        <!-- Left -->
+        <div class="glass hero-left">
+          <div class="hero-badge">
+            <span class="dot"></span>
+            TikTok LiveStream Creative Agency
+          </div>
+
+          <h1 class="hero-h1">
+            Đối tác đại lý chính thức
+            <span class="grad-text">TikTok Live tại Đà Nẵng</span>.
+          </h1>
+
+          <p class="hero-p">
+            Chúng tôi thiết kế chiến dịch nội dung, sản xuất livestream và tối ưu quảng cáo để giúp thương hiệu của bạn chạm mục tiêu tăng tương tác, chuyển đổi và uy tín.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://forms.gle/Y1NM17ZQ3K7KfNLXA" target="_blank" rel="noopener" class="btn-primary">
+              Đăng ký ngay
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#services" class="btn-outline">Khám phá dịch vụ</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-num">98%</div>
+              <div class="stat-label">Tăng tương tác<br>LIVESTREAM</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">4.8/5</div>
+              <div class="stat-label">Đánh giá<br>khách hàng</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">35+</div>
+              <div class="stat-label">Chiến dịch<br>đã triển khai</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right slider -->
+        <div class="hero-right">
+          <div class="slider-wrap">
+            <div class="slide active">
+              <img src="abc.png" alt="Slide 1" />
+              <div class="slide-overlay"></div>
+              <div class="slide-copy">
+                <div class="slide-tag">Livestream</div>
+                <div class="slide-title">Demo hình ảnh chiến dịch hiệu quả</div>
+              </div>
+            </div>
+            <div class="slide">
+              <img src="abc.png" alt="Slide 2" />
+              <div class="slide-overlay"></div>
+              <div class="slide-copy">
+                <div class="slide-tag">Branding</div>
+                <div class="slide-title">Sáng tạo nội dung thu hút người xem</div>
+              </div>
+            </div>
+            <div class="slide">
+              <img src="abc.png" alt="Slide 3" />
+              <div class="slide-overlay"></div>
+              <div class="slide-copy">
+                <div class="slide-tag">Creative</div>
+                <div class="slide-title">Visual test & mẫu thiết kế sáng tạo</div>
+              </div>
+            </div>
+          </div>
+          <div class="slider-dots" style="z-index:10;">
+            <button class="slider-dot active" data-slide="0" aria-label="Slide 1"></button>
+            <button class="slider-dot" data-slide="1" aria-label="Slide 2"></button>
+            <button class="slider-dot" data-slide="2" aria-label="Slide 3"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" style="position:relative;z-index:1;">
+      <div class="section-wrapper">
+        <div class="reveal">
+          <span class="label">Dịch vụ</span>
+          <h2 class="section-h" style="max-width:560px;">Giải pháp media trọn gói cho thương hiệu sáng tạo.</h2>
+        </div>
+
+        <div class="services-grid reveal-stagger">
+          <article class="service-card">
+            <div class="service-icon" style="background:rgba(94,231,255,0.1);">🎥</div>
+            <span class="service-tag" style="color:var(--c-cyan);">Livestream</span>
+            <h3 class="service-h">Sản xuất livestream</h3>
+            <p class="service-p">Tạo kịch bản, điều phối host dẫn dắt hình sản phẩm, mọi yếu tố được tối ưu cho TikTok.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" style="background:rgba(167,139,250,0.1);">📈</div>
+            <span class="service-tag" style="color:var(--c-violet);">Chiến dịch</span>
+            <h3 class="service-h">Quảng cáo & Growth</h3>
+            <p class="service-p">Chạy quảng cáo hiệu suất, chăm sóc tương tác và mở rộng reach cho thương hiệu của bạn.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" style="background:rgba(232,121,249,0.1);">✨</div>
+            <span class="service-tag" style="color:var(--c-fuchsia);">Nội dung</span>
+            <h3 class="service-h">Content sáng tạo</h3>
+            <p class="service-p">Kịch bản viral, overlay đúng và thiết kế hình ảnh phù hợp cho chiến dịch livestream TikTok.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" style="position:relative;z-index:1;">
+      <div class="section-wrapper">
+        <div class="reveal">
+          <span class="label" style="color:var(--c-violet);opacity:0.8;">Portfolio</span>
+          <h2 class="section-h" style="max-width:520px;">Dự án nổi bật và kết quả thực tế.</h2>
+        </div>
+
+        <div class="portfolio-grid reveal-stagger">
+          <article class="portfolio-card">
+            <div class="port-thumb">
+              <img src="abc.png" alt="Portfolio 1" />
+              <div class="port-overlay"></div>
+              <span class="port-tag">Fashion livestream</span>
+            </div>
+            <div class="port-body">
+              <h3 class="port-h">Tăng 3x view & chuyển đổi</h3>
+              <p class="port-p">Chiến dịch livestream thời trang thu hút cộng đồng trở về và tăng doanh số đặt hàng ngay trong buổi phát.</p>
+            </div>
+          </article>
+          <article class="portfolio-card">
+            <div class="port-thumb">
+              <img src="abc.png" alt="Portfolio 2" />
+              <div class="port-overlay"></div>
+              <span class="port-tag">Brand launch</span>
+            </div>
+            <div class="port-body">
+              <h3 class="port-h">Chuẩn hóa thương hiệu trên TikTok</h3>
+              <p class="port-p">Xây dựng hệ thống nhận diện, nội dung và livestream giúp thương hiệu xuất hiện nhất quán.</p>
+            </div>
+          </article>
+          <article class="portfolio-card">
+            <div class="port-thumb">
+              <img src="abc.png" alt="Portfolio 3" />
+              <div class="port-overlay"></div>
+              <span class="port-tag">Content sprint</span>
+            </div>
+            <div class="port-body">
+              <h3 class="port-h">Nội dung chuẩn viral</h3>
+              <p class="port-p">Sản xuất loạt clip, thumbnails và creative assets tối ưu giới thiệu thương hiệu một cách tự nhiên nhất.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" style="position:relative;z-index:1;">
+      <div class="section-wrapper">
+        <div class="about-grid">
+          <div class="reveal">
+            <span class="label">Về chúng tôi</span>
+            <h2 class="section-h">Chúng tôi giúp thương hiệu kể chuyện bằng livestream có sức lan tỏa.</h2>
+            <p style="margin-top:1rem;font-size:1rem;line-height:1.75;color:var(--c-muted);max-width:480px;">
+              Elden Media là đối tác truyền thông số dành cho doanh nghiệp muốn xây dựng nhận diện trẻ trung và chuyển đổi trực tiếp qua TikTok LiveStream.
+            </p>
+            <div class="about-stats-grid">
+              <div class="about-stat">
+                <div class="about-num">350+</div>
+                <div style="font-size:0.85rem;color:var(--c-muted);margin-top:0.25rem;">Buổi livestream đã triển khai</div>
+              </div>
+              <div class="about-stat">
+                <div class="about-num grad-text">16M</div>
+                <div style="font-size:0.85rem;color:var(--c-muted);margin-top:0.25rem;">Tương tác tổng cộng</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass reveal" style="padding:2rem;border-radius:1.5rem;">
+            <h3 style="font-family:'Poppins',sans-serif;font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:0.25rem;">Dịch vụ từ A đến Z</h3>
+            <p style="font-size:0.875rem;color:var(--c-muted);margin-bottom:0.5rem;">Mọi thứ bạn cần để bứt phá trên TikTok Live</p>
+            <ul class="about-list">
+              <li>
+                <span class="list-dot" style="background:var(--c-cyan);"></span>
+                Chiến lược livestream & nội dung
+              </li>
+              <li>
+                <span class="list-dot" style="background:var(--c-violet);"></span>
+                Thiết kế overlay, intro và cảnh live
+              </li>
+              <li>
+                <span class="list-dot" style="background:var(--c-fuchsia);"></span>
+                Điều phối host, tương tác và seeding
+              </li>
+              <li>
+                <span class="list-dot" style="background:#7dd3fc;"></span>
+                Quảng cáo, retargeting và báo cáo KPI
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" style="position:relative;z-index:1;">
+      <div class="section-wrapper">
+        <div class="contact-box reveal">
+          <div>
+            <span class="label">Liên hệ</span>
+            <h2 class="section-h" style="margin-top:0.75rem;max-width:480px;">Sẵn sàng bùng nổ livestream tiếp theo?</h2>
+            <p style="margin-top:1rem;font-size:1rem;line-height:1.75;color:var(--c-muted);max-width:440px;">
+              Gửi yêu cầu của bạn và chúng tôi sẽ lên kế hoạch chiến dịch tối ưu nhất cho mục tiêu tăng view và chuyển đổi.
+            </p>
+          </div>
+          <div class="contact-info-box">
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-val">hello@eldenmedia.vn</div>
+            </div>
+            <div>
+              <div class="contact-label">Điện thoại</div>
+              <div class="contact-val">0983 777 312</div>
+            </div>
+            <a href="https://forms.gle/Y1NM17ZQ3K7KfNLXA" target="_blank" rel="noopener" class="btn-primary" style="justify-content:center;margin-top:0.5rem;">
+              Đăng ký ngay
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <!-- Brand -->
+          <div>
+            <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;">
+              <img src="logo.png" alt="Elden Media" style="height:52px;width:auto;border-radius:50%;" />
+              <div>
+                <div class="footer-brand-name">Elden Media</div>
+                <div style="font-size:0.8rem;color:var(--c-muted);margin-top:0.1rem;">Agency livestream & creative content</div>
+              </div>
+            </div>
+            <div style="font-size:0.875rem;color:var(--c-muted);line-height:1.8;">
+              <p><strong style="color:#ccc;">Email:</strong> hello@eldenmedia.vn</p>
+              <p><strong style="color:#ccc;">Phone:</strong> 0983 777 312</p>
+              <p style="margin-top:0.75rem;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.2em;color:var(--c-muted);">Địa chỉ</p>
+              <p style="margin-top:0.4rem;">25 Nguyễn Xuân Khoát, Sơn Trà, Đà Nẵng</p>
+              <p>1083-1085 Nguyễn Tất Thành, Thanh Khê, Đà Nẵng</p>
+            </div>
+          </div>
+
+          <!-- Links -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+            <div>
+              <p class="footer-nav-title">Khám phá</p>
+              <a href="#services" class="footer-link">Dịch vụ</a>
+              <a href="#portfolio" class="footer-link">Portfolio</a>
+              <a href="#contact" class="footer-link">Liên hệ</a>
+            </div>
+            <div>
+              <p class="footer-nav-title">Nhanh</p>
+              <a href="#about" class="footer-link">Về chúng tôi</a>
+              <a href="https://forms.gle/Y1NM17ZQ3K7KfNLXA" target="_blank" rel="noopener" class="footer-link">Đăng ký</a>
+              <a href="#" class="footer-link">TikTok</a>
+            </div>
+          </div>
+
+          <!-- Maps -->
+          <div>
+            <div class="map-embed">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3833.9267468959993!2d108.23543617371699!3d16.069290639439078!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x28d366ef4fa134fb%3A0xa9c1f7031052720e!2sElden%20Media!5e0!3m2!1svi!2s!4v1778850967110!5m2!1svi!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <p class="map-addr">25 Nguyễn Xuân Khoát, Sơn Trà, Đà Nẵng</p>
+            <div class="map-embed">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3833.856433299995!2d108.18588167371708!3d16.072938139341407!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314219001990d079%3A0x48a56c00e06bf8d0!2sElden%20Media%202!5e0!3m2!1svi!2s!4v1778851062853!5m2!1svi!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <p class="map-addr">1083-1085 Nguyễn Tất Thành, Thanh Khê, Đà Nẵng</p>
+          </div>
+        </div>
+
+        <div class="footer-copy">© 2026 Elden Media. Xây dựng một môi trường trẻ trung, năng động, sáng tạo.</div>
+      </div>
+    </footer>
+
+    <script>
+      // -- Header scroll effect --
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 20);
+      }, { passive: true });
+
+      // -- Slider --
+      const slides = document.querySelectorAll('.slide');
+      const dots = document.querySelectorAll('.slider-dot');
+      let current = 0;
+      let timer;
+
+      function goTo(i) {
+        slides[current].classList.remove('active');
+        dots[current].classList.remove('active');
+        current = (i + slides.length) % slides.length;
+        slides[current].classList.add('active');
+        dots[current].classList.add('active');
+      }
+
+      function startTimer() {
+        timer = setInterval(() => goTo(current + 1), 3800);
+      }
+
+      dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          clearInterval(timer);
+          goTo(Number(dot.dataset.slide));
+          startTimer();
+        });
+      });
+
+      startTimer();
+
+      // -- Scroll reveal --
+      // FIX: Only add animation classes AFTER page is painted, so initial layout is correct
+      // Use requestAnimationFrame to defer — no layout shift on load
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const reveals = document.querySelectorAll('.reveal, .reveal-stagger');
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+
+          reveals.forEach(el => {
+            el.classList.add('will-animate');
+            // If already in viewport (hero sections), mark in-view immediately
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.9) {
+              el.classList.add('in-view');
+            } else {
+              io.observe(el);
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
