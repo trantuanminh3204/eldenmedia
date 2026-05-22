@@ -6,15 +6,15 @@
     <title>Elden Media | TikTok Creative Agency</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         theme: {
           extend: {
             fontFamily: {
-              display: ['Poppins', 'sans-serif'],
-              body: ['Inter', 'sans-serif'],
+              display: ['Plus Jakarta Sans', 'sans-serif'],
+              body: ['Sora', 'sans-serif'],
             },
           },
         },
@@ -40,7 +40,7 @@
       html { scroll-behavior: smooth; }
 
       body {
-        font-family: 'Inter', sans-serif;
+        font-family: 'Sora', sans-serif;
         background: var(--c-bg);
         color: var(--c-text);
         overflow-x: hidden;
@@ -150,7 +150,7 @@
       }
 
       nav a {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 0.875rem;
         font-weight: 500;
         color: var(--c-muted);
@@ -177,7 +177,7 @@
       nav a:hover::after { transform: scaleX(1); }
 
       .btn-primary {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 0.875rem;
         font-weight: 700;
         letter-spacing: 0.04em;
@@ -202,7 +202,7 @@
       }
 
       .btn-outline {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 0.875rem;
         font-weight: 600;
         letter-spacing: 0.04em;
@@ -237,7 +237,7 @@
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 0.7rem;
         font-weight: 700;
         letter-spacing: 0.3em;
@@ -257,7 +257,7 @@
 
       /* --- SECTION TITLE --- */
       .section-h {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: clamp(2rem, 4vw, 3rem);
         font-weight: 700;
         line-height: 1.15;
@@ -277,10 +277,10 @@
       .hero-section {
         position: relative;
         z-index: 1;
-        min-height: calc(100vh - 76px);
+        min-height: auto;
         display: flex;
         align-items: center;
-        padding: 3rem 2rem;
+        padding: 2rem 2rem;
         max-width: 1280px;
         margin: 0 auto;
       }
@@ -302,7 +302,7 @@
         display: flex;
         flex-direction: column;
         justify-content: center;
-        padding: 2.5rem;
+        padding: 2rem;
       }
 
       .hero-badge {
@@ -313,7 +313,7 @@
         border-radius: 999px;
         border: 1px solid rgba(94,231,255,0.25);
         background: rgba(94,231,255,0.07);
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 0.7rem;
         font-weight: 700;
         letter-spacing: 0.3em;
@@ -336,28 +336,28 @@
       }
 
       .hero-h1 {
-        font-family: 'Poppins', sans-serif;
-        font-size: clamp(2.4rem, 5vw, 4rem);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: clamp(1.8rem, 4vw, 3rem);
         font-weight: 800;
         line-height: 1.1;
         letter-spacing: -0.03em;
         color: #fff;
-        margin-bottom: 1.5rem;
+        margin-bottom: 1rem;
       }
 
       .hero-p {
-        font-size: 1.05rem;
-        line-height: 1.75;
+        font-size: 0.95rem;
+        line-height: 1.6;
         color: var(--c-muted);
         max-width: 520px;
-        margin-bottom: 2rem;
+        margin-bottom: 1.5rem;
       }
 
       .hero-actions {
         display: flex;
         gap: 0.75rem;
         flex-wrap: wrap;
-        margin-bottom: 2.5rem;
+        margin-bottom: 1.75rem;
       }
 
       .hero-stats {
@@ -365,7 +365,7 @@
         grid-template-columns: repeat(3, 1fr);
         gap: 0;
         border-top: 1px solid var(--c-border);
-        padding-top: 1.75rem;
+        padding-top: 1.25rem;
       }
 
       .stat-item {
@@ -384,7 +384,7 @@
       }
 
       .stat-num {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 1.75rem;
         font-weight: 800;
         color: #fff;
@@ -405,15 +405,14 @@
         overflow: hidden;
         border: 1px solid var(--c-border);
         background: rgba(10,12,28,0.6);
-        min-height: 520px;
-        /* FIX: don't use height:100%, let grid natural sizing work */
+        min-height: 420px;
       }
 
       .slider-wrap {
         position: relative;
         width: 100%;
         height: 100%;
-        min-height: 520px;
+        min-height: 420px;
       }
 
       .slide {
@@ -429,6 +428,35 @@
         opacity: 1;
         transform: scale(1);
         pointer-events: auto;
+      }
+
+      .hero-slider {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 420px;
+      }
+
+      .hero-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0.7s ease, transform 0.7s ease;
+        transform: scale(1.03);
+        pointer-events: none;
+      }
+
+      .hero-slide.active {
+        opacity: 1;
+        transform: scale(1);
+        pointer-events: auto;
+      }
+
+      .hero-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
       }
 
       .slide img {
@@ -457,7 +485,7 @@
         border-radius: 999px;
         background: rgba(94,231,255,0.15);
         color: var(--c-cyan);
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 0.65rem;
         font-weight: 700;
         letter-spacing: 0.25em;
@@ -466,7 +494,7 @@
       }
 
       .slide-title {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 1.05rem;
         font-weight: 700;
         color: #fff;
@@ -495,6 +523,124 @@
         background: var(--c-cyan);
         width: 22px;
         border-radius: 999px;
+      }
+
+      /* --- BANNER SECTION --- */
+      .banner {
+        position: relative;
+        z-index: 1;
+        min-height: auto;
+        height: auto;
+        padding: 0;
+        overflow: hidden;
+        max-width: 1280px;
+        margin: 0 auto;
+      }
+
+      .banner-container {
+        max-width: 100%;
+        margin: 0;
+        display: block;
+        height: auto;
+      }
+
+      .banner-image-wrapper {
+        position: relative;
+        inset: auto;
+        border-radius: 0;
+        overflow: hidden;
+        border: none;
+        background: rgba(10, 12, 28, 0.6);
+        width: 100%;
+        height: auto;
+        transform-style: preserve-3d;
+        will-change: transform;
+        display: block;
+      }
+
+      .banner-image {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+
+      .banner-overlay {
+        position: absolute;
+        inset: 0;
+        background: transparent;
+        pointer-events: none;
+      }
+
+      .banner-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 1.25rem;
+        position: relative;
+        z-index: 2;
+        padding: 3rem 2rem;
+        max-width: 1280px;
+        margin: 0 auto;
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .banner-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.4rem 1rem;
+        border-radius: 999px;
+        border: 1px solid rgba(94, 231, 255, 0.25);
+        background: rgba(94, 231, 255, 0.07);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--c-cyan);
+        width: fit-content;
+      }
+
+      .banner-title {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.03em;
+        color: #fff;
+      }
+
+      .banner-subtitle {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--c-muted);
+        max-width: 440px;
+      }
+
+      @media (max-width: 768px) {
+        .banner-container {
+          grid-template-columns: 1fr;
+        }
+        .banner {
+          min-height: 280px;
+          max-width: 100%;
+        }
+        .banner-content {
+          padding: 2rem 1.25rem;
+        }
+        .banner-image-wrapper {
+          aspect-ratio: 16 / 9;
+        }
+        .nav-desktop { display: none !important; }
+        .hero-section { padding: 2rem 1.25rem; min-height: auto; }
+        .hero-left { padding: 1.75rem; }
+        .hero-h1 { font-size: 2.2rem; }
+        .hero-stats { grid-template-columns: 1fr 1fr 1fr; }
+        .stat-item { padding: 0 0.75rem; }
+        .section-wrapper { padding: 4rem 1.25rem; }
+        .contact-box { padding: 1.75rem; }
       }
 
       /* --- SECTIONS COMMON --- */
@@ -553,7 +699,7 @@
       }
 
       .service-tag {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 0.65rem;
         font-weight: 700;
         letter-spacing: 0.28em;
@@ -563,7 +709,7 @@
       }
 
       .service-h {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 1.25rem;
         font-weight: 700;
         color: #fff;
@@ -628,7 +774,7 @@
         position: absolute;
         top: 1rem;
         left: 1rem;
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 0.62rem;
         font-weight: 700;
         letter-spacing: 0.22em;
@@ -644,7 +790,7 @@
       }
 
       .port-h {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 1.05rem;
         font-weight: 700;
         color: #fff;
@@ -684,7 +830,7 @@
       }
 
       .about-num {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 2.25rem;
         font-weight: 800;
         color: #fff;
@@ -744,7 +890,7 @@
       }
 
       .contact-label {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 0.65rem;
         font-weight: 700;
         letter-spacing: 0.28em;
@@ -784,7 +930,7 @@
       @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr; } }
 
       .footer-brand-name {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 1rem;
         font-weight: 700;
         color: #fff;
@@ -802,7 +948,7 @@
       .footer-link:hover { color: var(--c-cyan); }
 
       .footer-nav-title {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 0.85rem;
         font-weight: 700;
         color: #fff;
@@ -866,13 +1012,92 @@
       /* mobile nav */
       @media (max-width: 768px) {
         .nav-desktop { display: none !important; }
-        .hero-section { padding: 2rem 1.25rem; min-height: calc(100vh - 76px); }
+        .hero-section { padding: 2rem 1.25rem; min-height: auto; }
         .hero-left { padding: 1.75rem; }
         .hero-h1 { font-size: 2.2rem; }
         .hero-stats { grid-template-columns: 1fr 1fr 1fr; }
         .stat-item { padding: 0 0.75rem; }
         .section-wrapper { padding: 4rem 1.25rem; }
         .contact-box { padding: 1.75rem; }
+      }
+
+      /* GSAP reveal animation classes */
+      .reveal-up { opacity: 0; transform: translateY(32px); }
+      .reveal-fade { opacity: 0; }
+      .reveal-left { opacity: 0; transform: translateX(-28px); }
+      .reveal-right { opacity: 0; transform: translateX(28px); }
+      .reveal-scale { opacity: 0; transform: scale(0.92); }
+
+      /* Scroll progress bar (created by script.js) */
+      .scroll-progress {
+        position: fixed;
+        top: 0; left: 0;
+        height: 2.5px;
+        width: 0%;
+        background: linear-gradient(90deg, #5ee7ff, #e879f9);
+        z-index: 100;
+        transition: width 0.1s linear;
+        border-radius: 0 999px 999px 0;
+      }
+
+      /* Custom cursor (created by script.js for desktop) */
+      @media (pointer: fine) {
+        .cursor-dot {
+          position: fixed;
+          top: 0; left: 0;
+          width: 8px; height: 8px;
+          background: #5ee7ff;
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: 9999;
+          transform: translate(-50%, -50%);
+          transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                      height 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                      opacity 0.2s ease;
+        }
+        .cursor-ring {
+          position: fixed;
+          top: 0; left: 0;
+          width: 36px; height: 36px;
+          border: 1.5px solid rgba(94, 231, 255, 0.5);
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: 9998;
+          transform: translate(-50%, -50%);
+          transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                      height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                      border-color 0.2s ease;
+        }
+        .cursor-dot.hover { width: 12px; height: 12px; }
+        .cursor-ring.hover { width: 56px; height: 56px; border-color: rgba(94, 231, 255, 0.25); }
+      }
+
+      /* Back to top button (created by script.js) */
+      .back-to-top {
+        position: fixed;
+        bottom: 2rem; right: 2rem;
+        width: 44px; height: 44px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #5ee7ff 0%, #e879f9 100%);
+        color: #04050f;
+        border: none;
+        box-shadow: 0 8px 24px rgba(94, 231, 255, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                    box-shadow 0.25s ease;
+        z-index: 40;
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+      .back-to-top.visible { opacity: 1; transform: translateY(0); }
+      .back-to-top:hover {
+        box-shadow: 0 14px 36px rgba(94, 231, 255, 0.35);
+        transform: translateY(-2px);
       }
     </style>
   </head>
@@ -891,7 +1116,7 @@
     </div>
 
     <!-- Header -->
-    <header id="site-header">
+    <header id="site-header" class="header">
       <div class="nav-inner">
         <a href="#" class="logo-wrap">
           <img src="logo.png" alt="Elden Media" />
@@ -909,8 +1134,16 @@
       </div>
     </header>
 
+    <!-- Banner Section -->
+    <section class="banner">
+      <div class="banner-image-wrapper">
+        <img src="banner.jpg" alt="Banner" class="banner-image" />
+        <div class="banner-overlay"></div>
+      </div>
+    </section>
+
     <!-- Hero -->
-    <section class="hero-section">
+    <section class="hero-section hero">
       <div class="hero-grid" style="position:relative;z-index:1;">
         <!-- Left -->
         <div class="glass hero-left">
@@ -953,9 +1186,9 @@
         </div>
 
         <!-- Right slider -->
-        <div class="hero-right">
-          <div class="slider-wrap">
-            <div class="slide active">
+        <div class="hero-right slide-visual">
+          <div class="hero-slider">
+            <div class="hero-slide active">
               <img src="abc.png" alt="Slide 1" />
               <div class="slide-overlay"></div>
               <div class="slide-copy">
@@ -963,7 +1196,7 @@
                 <div class="slide-title">Demo hình ảnh chiến dịch hiệu quả</div>
               </div>
             </div>
-            <div class="slide">
+            <div class="hero-slide">
               <img src="abc.png" alt="Slide 2" />
               <div class="slide-overlay"></div>
               <div class="slide-copy">
@@ -971,7 +1204,7 @@
                 <div class="slide-title">Sáng tạo nội dung thu hút người xem</div>
               </div>
             </div>
-            <div class="slide">
+            <div class="hero-slide">
               <img src="abc.png" alt="Slide 3" />
               <div class="slide-overlay"></div>
               <div class="slide-copy">
@@ -994,10 +1227,10 @@
       <div class="section-wrapper">
         <div class="reveal">
           <span class="label">Dịch vụ</span>
-          <h2 class="section-h" style="max-width:560px;">Giải pháp media trọn gói cho thương hiệu sáng tạo.</h2>
+          <h2 class="section-headline" style="max-width:560px;">Giải pháp media trọn gói cho thương hiệu sáng tạo.</h2>
         </div>
 
-        <div class="services-grid reveal-stagger">
+        <div class="service-grid reveal-stagger">
           <article class="service-card">
             <div class="service-icon" style="background:rgba(94,231,255,0.1);">🎥</div>
             <span class="service-tag" style="color:var(--c-cyan);">Livestream</span>
@@ -1025,43 +1258,11 @@
       <div class="section-wrapper">
         <div class="reveal">
           <span class="label" style="color:var(--c-violet);opacity:0.8;">Portfolio</span>
-          <h2 class="section-h" style="max-width:520px;">Dự án nổi bật và kết quả thực tế.</h2>
+          <h2 class="section-headline" style="max-width:520px;">Những creator nổi bật đang làm việc cùng chúng tôi.</h2>
         </div>
 
-        <div class="portfolio-grid reveal-stagger">
-          <article class="portfolio-card">
-            <div class="port-thumb">
-              <img src="abc.png" alt="Portfolio 1" />
-              <div class="port-overlay"></div>
-              <span class="port-tag">Fashion livestream</span>
-            </div>
-            <div class="port-body">
-              <h3 class="port-h">Tăng 3x view & chuyển đổi</h3>
-              <p class="port-p">Chiến dịch livestream thời trang thu hút cộng đồng trở về và tăng doanh số đặt hàng ngay trong buổi phát.</p>
-            </div>
-          </article>
-          <article class="portfolio-card">
-            <div class="port-thumb">
-              <img src="abc.png" alt="Portfolio 2" />
-              <div class="port-overlay"></div>
-              <span class="port-tag">Brand launch</span>
-            </div>
-            <div class="port-body">
-              <h3 class="port-h">Chuẩn hóa thương hiệu trên TikTok</h3>
-              <p class="port-p">Xây dựng hệ thống nhận diện, nội dung và livestream giúp thương hiệu xuất hiện nhất quán.</p>
-            </div>
-          </article>
-          <article class="portfolio-card">
-            <div class="port-thumb">
-              <img src="abc.png" alt="Portfolio 3" />
-              <div class="port-overlay"></div>
-              <span class="port-tag">Content sprint</span>
-            </div>
-            <div class="port-body">
-              <h3 class="port-h">Nội dung chuẩn viral</h3>
-              <p class="port-p">Sản xuất loạt clip, thumbnails và creative assets tối ưu giới thiệu thương hiệu một cách tự nhiên nhất.</p>
-            </div>
-          </article>
+        <div class="portfolio-grid" id="portfolio-container">
+          <!-- Portfolio items will be generated by JS -->
         </div>
       </div>
     </section>
@@ -1072,7 +1273,7 @@
         <div class="about-grid">
           <div class="reveal">
             <span class="label">Về chúng tôi</span>
-            <h2 class="section-h">Chúng tôi giúp thương hiệu kể chuyện bằng livestream có sức lan tỏa.</h2>
+            <h2 class="section-headline">Chúng tôi giúp thương hiệu kể chuyện bằng livestream có sức lan tỏa.</h2>
             <p style="margin-top:1rem;font-size:1rem;line-height:1.75;color:var(--c-muted);max-width:480px;">
               Elden Media là đối tác truyền thông số dành cho doanh nghiệp muốn xây dựng nhận diện trẻ trung và chuyển đổi trực tiếp qua TikTok LiveStream.
             </p>
@@ -1089,7 +1290,7 @@
           </div>
 
           <div class="glass reveal" style="padding:2rem;border-radius:1.5rem;">
-            <h3 style="font-family:'Poppins',sans-serif;font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:0.25rem;">Dịch vụ từ A đến Z</h3>
+            <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:0.25rem;">Dịch vụ từ A đến Z</h3>
             <p style="font-size:0.875rem;color:var(--c-muted);margin-bottom:0.5rem;">Mọi thứ bạn cần để bứt phá trên TikTok Live</p>
             <ul class="about-list">
               <li>
@@ -1120,7 +1321,7 @@
         <div class="contact-box reveal">
           <div>
             <span class="label">Liên hệ</span>
-            <h2 class="section-h" style="margin-top:0.75rem;max-width:480px;">Sẵn sàng bùng nổ livestream tiếp theo?</h2>
+            <h2 class="section-headline" style="margin-top:0.75rem;max-width:480px;">Sẵn sàng bùng nổ livestream tiếp theo?</h2>
             <p style="margin-top:1rem;font-size:1rem;line-height:1.75;color:var(--c-muted);max-width:440px;">
               Gửi yêu cầu của bạn và chúng tôi sẽ lên kế hoạch chiến dịch tối ưu nhất cho mục tiêu tăng view và chuyển đổi.
             </p>
@@ -1198,6 +1399,8 @@
       </div>
     </footer>
 
+    <script src="portfolio-data.js"></script>
+    <script src="portfolio.js"></script>
     <script>
       // -- Header scroll effect --
       const header = document.getElementById('site-header');

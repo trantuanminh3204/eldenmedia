@@ -32,6 +32,7 @@
 ══════════════════════════════════════ */
 function initAll() {
   initHeader();
+  initBannerEffects();
   initScrollProgress();
   initCursor();
   initHeroSlider();
@@ -43,6 +44,69 @@ function initAll() {
   initForm();
   initParallax();
   initCardTilt();
+}
+
+/* ══════════════════════════════════════
+   BANNER EFFECTS — zoom, blur, parallax
+══════════════════════════════════════ */
+function initBannerEffects() {
+  const bannerWrapper = document.querySelector('.banner-image-wrapper');
+  const bannerImage = document.querySelector('.banner-image');
+  if (!bannerWrapper || !bannerImage) return;
+
+  gsap.fromTo(bannerImage,
+    { scale: 1, filter: 'blur(0px)' },
+    {
+      scale: 1.08,
+      filter: 'blur(1px)',
+      scrollTrigger: {
+        trigger: bannerWrapper,
+        start: 'top center',
+        end: 'bottom center',
+        scrub: 1,
+        markers: false,
+      }
+    }
+  );
+
+  const bannerLabel = document.querySelector('.banner-label');
+  const bannerTitle = document.querySelector('.banner-title');
+  const bannerSubtitle = document.querySelector('.banner-subtitle');
+
+  if (bannerLabel) {
+    gsap.fromTo(bannerLabel,
+      { opacity: 0, y: 20 },
+      {
+        opacity: 1, y: 0,
+        duration: 0.7, ease: 'power3.out',
+        scrollTrigger: { trigger: bannerLabel, start: 'top 90%', once: true }
+      }
+    );
+  }
+
+  if (bannerTitle) {
+    gsap.fromTo(bannerTitle,
+      { opacity: 0, y: 28 },
+      {
+        opacity: 1, y: 0,
+        duration: 0.8, ease: 'power3.out',
+        delay: 0.1,
+        scrollTrigger: { trigger: bannerTitle, start: 'top 90%', once: true }
+      }
+    );
+  }
+
+  if (bannerSubtitle) {
+    gsap.fromTo(bannerSubtitle,
+      { opacity: 0, y: 24 },
+      {
+        opacity: 1, y: 0,
+        duration: 0.75, ease: 'power3.out',
+        delay: 0.2,
+        scrollTrigger: { trigger: bannerSubtitle, start: 'top 90%', once: true }
+      }
+    );
+  }
 }
 
 /* ══════════════════════════════════════
@@ -141,12 +205,12 @@ function initHeroSlider() {
   let timer;
 
   function goTo(index) {
-    slides[current].classList.remove('hero-slide-active');
+    slides[current].classList.remove('active');
     dots[current] && dots[current].classList.remove('active');
 
     current = (index + slides.length) % slides.length;
 
-    slides[current].classList.add('hero-slide-active');
+    slides[current].classList.add('active');
     dots[current] && dots[current].classList.add('active');
   }
 
